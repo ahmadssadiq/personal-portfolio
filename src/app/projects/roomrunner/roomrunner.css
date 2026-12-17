@@ -1,0 +1,164 @@
+/* RoomRunner project page.
+   The look of the original project site (one text column, booktabs tables,
+   KaTeX equations, a quiet contents bar), scoped under .rr so it never leaks
+   into the rest of the portfolio. The portfolio's own navigation sits on the left. */
+
+.rr {
+  --rr-ink: #111;
+  --rr-text: #222;
+  --rr-grey: #777;
+  --rr-rule: #e4e4e4;
+  --rr-code-bg: #f7f7f7;
+  --rr-accent: #57068c; /* NYU violet, used sparingly */
+  --rr-col: 680px;
+  color: var(--rr-text);
+  font: 15px/1.7 "Helvetica Neue", Helvetica, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+.dark .rr {
+  --rr-ink: #f2f2f2;
+  --rr-text: #d6d6d6;
+  --rr-grey: #9a9a9a;
+  --rr-rule: #333;
+  --rr-code-bg: #141414;
+  --rr-accent: #b78be0;
+}
+
+/* ── layout: portfolio nav | text column | contents ─────────────────────── */
+.rr-shell {
+  margin: 0 16px;
+  padding: 24px 0 48px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+.rr-nav { width: 100%; }
+.rr-main { min-width: 0; width: 100%; max-width: var(--rr-col); }
+.rr-toc-col { display: none; }
+.rr-toc-inline { margin-bottom: 28px; }
+
+@media (min-width: 768px) {
+  .rr-shell {
+    margin: 0 48px 0 96px;
+    padding-top: 96px;
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 60px;
+  }
+  .rr-nav { width: 200px; flex-shrink: 0; }
+}
+@media (min-width: 1400px) {
+  .rr-shell { gap: 100px; }
+  .rr-toc-inline { display: none; }
+  /* the portfolio sets overflow-x: hidden on html and body, which breaks
+     position: sticky; a fixed box with no left/right keeps its place in the row */
+  .rr-toc-col { display: block; width: 170px; flex-shrink: 0; }
+  .rr-toc-col > div { position: fixed; top: 96px; width: 170px; }
+}
+
+/* ── contents bar ───────────────────────────────────────────────────────── */
+.rr .toc { display: flex; flex-direction: column; gap: 6px; font-size: 13px; }
+.rr .toc a { color: var(--rr-grey); text-decoration: none; font-size: 13px; line-height: 1.5; }
+.rr .toc a:hover, .rr .toc a.on { color: var(--rr-ink); }
+.rr .toc a.on::before {
+  content: ""; display: inline-block; width: 6px; height: 6px; border-radius: 50%;
+  background: var(--rr-accent); margin: 0 8px 1px -14px;
+}
+.rr .toc-name { font-size: 17px; letter-spacing: -0.3px; color: var(--rr-ink); margin: 0 0 22px; }
+.rr .side-foot { margin-top: 28px; display: flex; flex-direction: column; gap: 4px; font-size: 13px; }
+.rr .side-foot a { color: var(--rr-grey); text-decoration: none; font-size: 13px; }
+.rr .side-foot a:hover { color: var(--rr-accent); }
+.rr-toc-inline .toc { flex-direction: row; flex-wrap: wrap; gap: 4px 14px; }
+.rr-toc-inline .toc a.on::before { display: none; }
+
+/* ── text ───────────────────────────────────────────────────────────────── */
+.rr img, .rr video { max-width: 100%; height: auto; display: block; }
+.rr a { color: var(--rr-ink); font-size: inherit; text-decoration: underline; text-decoration-color: #bbb; text-underline-offset: 3px; }
+.rr a:hover { color: var(--rr-accent); text-decoration-color: var(--rr-accent); }
+.rr b { font-weight: 600; color: var(--rr-ink); }
+.rr i { font-style: italic; }
+.rr p { font: inherit; color: inherit; margin: 0 0 14px; }
+
+.rr .back { display: inline-block; font-size: 14px; color: var(--rr-grey); text-decoration: none; margin-bottom: 20px; }
+.rr .back:hover { color: var(--rr-ink); }
+.rr .head { margin-bottom: 36px; }
+.rr .kicker { font-size: 12px; color: var(--rr-grey); letter-spacing: 0.02em; margin: 0 0 14px; }
+.rr h1 { font-size: 28px; line-height: 1.25; font-weight: 500; letter-spacing: -0.6px; color: var(--rr-ink); margin: 0 0 16px; }
+.rr .authors { margin: 0; color: var(--rr-ink); }
+.rr .meta { margin: 0; color: var(--rr-grey); font-size: 14px; }
+.rr .links { margin: 12px 0 0; font-size: 14px; color: var(--rr-grey); }
+
+.rr section { margin-top: 52px; scroll-margin-top: 24px; }
+.rr h2 { font-size: 20px; line-height: 1.4; font-weight: 500; letter-spacing: -0.4px; color: var(--rr-ink); margin: 0 0 14px; }
+.rr h2 .n { color: var(--rr-grey); font-weight: 400; margin-right: 12px; }
+.rr h3 { font-size: 16px; font-weight: 500; letter-spacing: -0.2px; color: var(--rr-ink); margin: 36px 0 10px; }
+.rr ol.tight { margin: 0 0 14px; padding-left: 22px; list-style: decimal; }
+.rr ol.tight li { margin-bottom: 4px; }
+
+/* ── figures ────────────────────────────────────────────────────────────── */
+.rr figure { margin: 28px 0; }
+.rr figure img, .rr figure video { border-radius: 2px; }
+.rr figcaption { font-size: 13px; line-height: 1.5; color: var(--rr-grey); margin-top: 10px; }
+.rr figcaption b { color: var(--rr-ink); font-weight: 600; }
+.rr figure.mid img { margin: 0 auto; }
+.rr figure.small img { max-width: 55%; }
+.rr .row3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.rr figure.two-up { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; align-items: center; }
+.rr figure.two-up > * { min-width: 0; }
+.rr figure.two-up figcaption { grid-column: 1 / -1; }
+.rr figure.vids video { width: 100%; }
+.rr .frame16x9 { position: relative; aspect-ratio: 16 / 9; background: #000; }
+.rr .frame16x9 iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.rr figure.video { margin: 0 0 8px; }
+/* charts and diagrams are drawn on white; keep them on a white card in dark mode */
+.dark .rr figure img { background: #fff; }
+
+/* ── tables: rules only ─────────────────────────────────────────────────── */
+.rr table.booktabs {
+  width: 100%; border-collapse: collapse; font-size: 13.5px; line-height: 1.5; margin: 22px 0;
+  border-top: 1.5px solid var(--rr-ink); border-bottom: 1.5px solid var(--rr-ink);
+}
+.rr .booktabs caption { caption-side: top; text-align: left; font-size: 13px; color: var(--rr-grey); padding-bottom: 8px; }
+.rr .booktabs th { text-align: left; font-weight: 600; color: var(--rr-ink); padding: 8px 10px 6px 0; border-bottom: 1px solid var(--rr-ink); }
+.rr .booktabs td { padding: 7px 10px 7px 0; vertical-align: top; border-bottom: 1px solid var(--rr-rule); }
+.rr .booktabs tr:last-child td { border-bottom: none; }
+.rr .booktabs td:first-child { color: var(--rr-ink); white-space: nowrap; }
+
+/* ── equations ──────────────────────────────────────────────────────────── */
+.rr .eqrow { display: flex; align-items: center; gap: 16px; margin: 6px 0 18px; }
+.rr .eq { flex: 1; min-width: 0; overflow-x: auto; overflow-y: hidden; }
+.rr .eqn { color: var(--rr-grey); font-size: 13px; }
+.rr .katex { font-size: 1.05em; }
+.rr .katex-display { margin: 0.4em 0; }
+
+/* ── code ───────────────────────────────────────────────────────────────── */
+.rr code, .rr pre { font-family: "SF Mono", Menlo, Consolas, monospace; }
+.rr pre.code {
+  font-size: 12.5px; line-height: 1.6; background: var(--rr-code-bg); border-left: 2px solid var(--rr-accent);
+  padding: 14px 16px; margin: 18px 0; overflow-x: auto; color: var(--rr-ink); white-space: pre;
+}
+.rr pre.code .c { color: var(--rr-grey); }
+
+/* ── references ─────────────────────────────────────────────────────────── */
+.rr .refs { padding-left: 0; list-style: none; counter-reset: r; font-size: 13.5px; line-height: 1.55; }
+.rr .refs li { counter-increment: r; position: relative; padding-left: 34px; margin-bottom: 8px; }
+.rr .refs li::before { content: "[" counter(r) "]"; position: absolute; left: 0; color: var(--rr-grey); }
+
+.rr .foot { margin-top: 64px; padding-top: 18px; border-top: 1px solid var(--rr-rule); font-size: 12px; color: var(--rr-grey); }
+
+/* ── pure pursuit demo ──────────────────────────────────────────────────── */
+.rr figure.pp svg { display: block; width: 100%; height: auto; }
+.rr .pp-ctl { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; font-size: 13px; color: var(--rr-grey); margin-top: 6px; white-space: nowrap; }
+.rr .pp-ctl input[type="range"] { flex: 1 1 140px; max-width: 220px; margin: 0; accent-color: var(--rr-accent); }
+.rr .pp-ctl output { font-variant-numeric: tabular-nums; color: var(--rr-ink); }
+
+/* ── small screens ──────────────────────────────────────────────────────── */
+@media (max-width: 600px) {
+  .rr h1 { font-size: 23px; }
+  .rr figure.two-up, .rr .row3 { grid-template-columns: 1fr; }
+  .rr figure.small img { max-width: 100%; }
+  .rr table.booktabs { display: block; overflow-x: auto; }
+  .rr .booktabs td:first-child { white-space: normal; }
+  .rr figure.pp svg text { font-size: 26px; }
+}

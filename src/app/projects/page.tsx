@@ -64,6 +64,14 @@ const projects: {
   hasBorder: boolean;
 }[] = [
   {
+    id: 'roomrunner',
+    title: 'RoomRunner - LLM-Planned Fetch Robot',
+    description:
+      'Built a fetch robot on a ~$500 LeKiwi base and SO-101 arm that carries out typed requests like "go to violet, pick it up and bring it home". An LLM writes only the PDDL goal and a BFS planner finds the steps (60/60 requests planned correctly), an EKF on wall ArUco markers localizes the robot, A* and pure pursuit drive it, and an ACT imitation-learned policy does the grasp. Runs on ROS 2, evaluated in MuJoCo and on the real robot.',
+    href: '/projects/roomrunner',
+    hasBorder: true,
+  },
+  {
     id: 'lyft-price-prediction',
     title: 'Lyft Price Prediction Analysis',
     description:
